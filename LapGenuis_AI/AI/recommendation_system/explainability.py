@@ -5,37 +5,37 @@ def generate_explanation(row):
     # CPU
     cpu_score = row.get("cpu_score_norm", 0)
     if cpu_score > 0.7:
-        reasons.append("Strong CPU performance suitable for heavy tasks")
+        reasons.append("معالج قوي يضمن أداء سلس في المهام الثقيلة")
     elif cpu_score > 0.4:
-        reasons.append("Moderate CPU performance for general use")
+        reasons.append("معالج متوسط الأداء يناسب الاستخدام العام")
     #############
     gpu_score = row.get("gpu_score_norm", 0)
     if gpu_score > 0.8:
-        reasons.append("High-end GPU suitable for gaming and design")
+        reasons.append("بطاقة رسوميات عالية الأداء، مناسبة للألعاب والتصميم")
     elif gpu_score > 0.5:
-        reasons.append("Decent GPU for light gaming and graphics tasks")
+        reasons.append("بطاقة رسوميات متوسطة تفي بالغرض للألعاب الخفيفة ومهام التصميم البسيطة")
     #############
     ram = row.get("ram_size", 0)
     if ram >= 32:
-        reasons.append("Excellent RAM capacity for multitasking and heavy workloads")
+        reasons.append("سعة ذاكرة وصول عشوائي ممتازة، تضمن تعدد المهام والتعامل مع أحمال العمل الثقيلة")
     elif ram >= 16:
-        reasons.append("Good RAM for most modern applications")
+        reasons.append("سعة ذاكرة وصول عشوائي جيدة تناسب معظم التطبيقات الحديثة")
     else:
-        reasons.append("Limited RAM, suitable for basic tasks")
+        reasons.append("سعة ذاكرة وصول عشوائي محدودة، مناسبة للمهام الأساسية")
     #############
     if row.get("storage_type") == "ssd":
-        reasons.append("Fast SSD storage improves system responsiveness")
+        reasons.append("تخزين سريع يحسّن استجابة النظام")
     else:
-        reasons.append("HDD storage may reduce performance speed")
+        reasons.append("تخزين تقليدي قد يؤثر سلباً على سرعة الأداء")
     ############
     price = row.get("price", 0)
     performance = row.get("performance", 0)
 
     if performance / (price + 1) > 0.05:
-        reasons.append("Excellent performance-to-price ratio")
+        reasons.append("نسبة أداء ممتازة مقابل السعر")
     elif performance / (price + 1) > 0.03:
-        reasons.append("Balanced value for the price")
+        reasons.append("قيمة متوازنة مقابل السعر")
     else:
-        reasons.append("Higher price relative to performance")
+        reasons.append("سعر مرتفع نسبيًا مقابل الأداء")
     ###########
     return reasons
