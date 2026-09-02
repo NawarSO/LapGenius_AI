@@ -1,3 +1,4 @@
+#cpu_family_scores.get(row["cpu_tier"], 0) #TODO: replace every thing like (cpu_family_scores[row["cpu_tier"]]) with this line
 import re
 import pandas as pd
 import numpy as np
@@ -143,13 +144,10 @@ def amd_generation_score(model):
 #######################
 
 def cpu_score(row):
-    #cpu_family_scores.get(row["cpu_tier"], 0) #TODO: replace every thing like (cpu_family_scores[row["cpu_tier"]]) with this line
     family = cpu_family_scores.get(row["cpu_tier"], 0)
-    
-    suffix = suffix_scores[row["cpu_suffix"]]
-
+    suffix = suffix_scores.get(row["cpu_suffix"], 0)
     generation = 0
-
+    
     if row["cpu_brand"]== "intel":
         generation = intel_generation_score(
             row["cpu_model"]
@@ -172,7 +170,7 @@ def cpu_score(row):
 def ram_score(row):
     size = row['ram_size']
     rtype = row['ram_type']
-    return (ram_size_scores[size] + ram_type_scores[rtype])
+    return (ram_size_scores.get(size, 0) + ram_type_scores.get(rtype, 0)) 
 
 ################################################################
 # Storage Extracting
@@ -182,7 +180,7 @@ def ram_score(row):
 def storage_score(row):
     size = row['storage_size']
     stype = row['storage_type']
-    return (storage_size_scores[size] + storage_type_scores[stype])
+    return (storage_size_scores.get(size, 0) + storage_type_scores.get(stype, 0))
 
 ######################################################################
 

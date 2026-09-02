@@ -46,7 +46,6 @@ class RecommendationEngine:
         t = time.time()
         # Step 1: Budget filter
         df = filter_by_budget(df, budget)
-
         if df.empty:
             return {
                 "best_performance": None,
@@ -61,10 +60,9 @@ class RecommendationEngine:
 
         # Step 2: Performance
         df = add_performance_score(df, weights, compute_performance_score)
-
         # Step 3: Min threshold
         df = filter_by_min_performance(df, min_score)
-
+        
         if df.empty:
             return {
                 "best_performance": None,
@@ -81,7 +79,6 @@ class RecommendationEngine:
         df = add_value_score(df, compute_value_score)
 
         df = self._add_explanations(df, weights)
-
         # Step 5: Results
         best_performance = get_best(df, "performance")
         best_value = get_best(df, "value")
@@ -97,7 +94,8 @@ class RecommendationEngine:
                 "candidates": len(df)
             }
         }
-        
+    
+    # define the explanation function
     def _add_explanations(self, df, weights):
         df = df.copy()
 

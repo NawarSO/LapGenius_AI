@@ -73,6 +73,7 @@ ram_type_scores ={
 }
 
 cpu_family_scores = {
+    "unknown": 0,
     # Very Low
     "atom": 1,
     "a1": 1,

@@ -19,7 +19,7 @@ def extract_cpu_brand(x):
     for brand, keywords in brand_keywords.items():
         if any(keyword in x for keyword in keywords):
             return brand
-    return None
+    return "unknown"
 
 
 #############

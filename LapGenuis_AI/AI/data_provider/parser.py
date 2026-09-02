@@ -3,6 +3,10 @@ import pandas as pd
 # brand,model,cpu,ram,hard,gpu,new,price,source
 def parse_laptops():
     laptops = fetch_all_laptops()
+
+    if not laptops:
+        raise ValueError("No laptops were fetched from the API.")
+
     parsed_laptops = []
     for lap in laptops:
         l = {
@@ -20,8 +24,5 @@ def parse_laptops():
     df = pd.DataFrame(parsed_laptops)
     #convert price str -> int Because my model and algo work on int price however the api returned it as str.
     df["price"] = pd.to_numeric(df["price"], errors="coerce") 
-
-    print(df.isna().sum())
-
 
     return df

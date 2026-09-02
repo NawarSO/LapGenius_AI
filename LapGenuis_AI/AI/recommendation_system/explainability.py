@@ -10,7 +10,7 @@ def generate_explanation(row):
         reasons.append("معالج متوسط الأداء يناسب الاستخدام العام")
     #############
     gpu_score = row.get("gpu_score_norm", 0)
-    if gpu_score > 0.8:
+    if gpu_score > 0.7:
         reasons.append("بطاقة رسوميات عالية الأداء، مناسبة للألعاب والتصميم")
     elif gpu_score > 0.5:
         reasons.append("بطاقة رسوميات متوسطة تفي بالغرض للألعاب الخفيفة ومهام التصميم البسيطة")

@@ -3,6 +3,7 @@ import time
 from AI.config import LAPTOPS_URL
 
 def fetch_all_laptops():
+    print('fetching the laptops...')
     page = 1
     url = LAPTOPS_URL
     laptops = []

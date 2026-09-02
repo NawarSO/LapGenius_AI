@@ -23,9 +23,4 @@ def recommend(request):
     df = get_all_laptops() 
     print(f"Time taken to fetch laptops (services.py in api folder): {time.time() - t} seconds")
 
-    print('++++++DEBUGGING+++++ \n file: services.py in api Folder')
-    print(df.dtypes)
-    print(df["price"].head())
-    print(type(df["price"].iloc[0]))
-
     return laptop_recommender.recommend(df, budget, use_case)
